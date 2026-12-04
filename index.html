@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitLog Bilbo &amp; Pierna</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #334155;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    main {
+      padding: 14px 16px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .exercise-row {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .exercise-header {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .num-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 700;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .set-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .set-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .kg-reps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .kg-reps input {
+      padding: 7px 6px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+    }
+
+    .checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button.btn {
+      border: none;
+      border-radius: 11px;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent-2);
+      color: #052e16;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .timer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #090d16;
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .timer-display {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .timer-btns button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .history-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #86efac;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <span>FitLog Bilbo &amp; Pierna</span>
+      <span class="badge" id="saveBadge">Guardado local</span>
+    </h1>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="torso">Torso Bilbo</button>
+      <button class="tab-btn" data-tab="pierna">Pierna</button>
+      <button class="tab-btn" data-tab="historial">Historial</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PESTAÑA TORSO -->
+    <section id="torso" class="panel active">
+      <div class="card">
+        <h2>Ficha Torso · Método Bilbo</h2>
+        <div class="grid-3">
+          <div>
+            <label for="torso-fecha">Fecha</label>
+            <input type="date" id="torso-fecha" />
+          </div>
+          <div>
+            <label for="torso-turno">Turno / Hora</label>
+            <input type="text" id="torso-turno" placeholder="Ej. Mañana / 10:00" />
+          </div>
+          <div>
+            <label for="torso-grupo2">2.º Grupo Muscular</label>
+            <select id="torso-grupo2">
+              <option value="">Elegir...</option>
+              <option value="Hombro">Hombro</option>
+              <option value="Bíceps">Bíceps</option>
+              <option value="Tríceps">Tríceps</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" onclick="cargarUltima('torso')">Cargar última sesión</button>
+          <button class="btn btn-secondary" type="button" onclick="limpiarFormulario('torso')">Limpiar ficha</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bloque 1 · Principal Bilbo + 3 Series Extra (8-10 reps)</h2>
+        <div id="torso-bilbo-container"></div>
+      </div>
+
+      <div class="card">
+        <h2>Bloque 1 · Complementarios (Mismo grupo · 3 Series)</h2>
+        <div id="torso-comp-container"></div>
+      </div>
+
+      <div class="card">
+        <h2>Bloque 2 · Segundo Grupo Muscular (3 Series)</h2>
+        <div id="torso-sec-container"></div>
+      </div>
+
+      <div class="card">
+        <h2>Cardio, Sensaciones y Articulaciones</h2>
+        <textarea id="torso-notas" placeholder="Sensaciones, RIR, molestias..."></textarea>
+        <div class="checks">
+          <label><input type="checkbox" id="torso-descanso" /> Día de descanso</label>
+          <label>Elíptica / Remo (min): <input type="number" id="torso-cardio" min="0" style="width:76px; display:inline-block;" /></label>
+          <label><input type="checkbox" id="torso-sin-molestias" /> Sin molestias articulares</label>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" onclick="guardarSesion('torso')">Guardar Entrenamiento</button>
+          <button class="btn btn-secondary" type="button" onclick="exportarJSON()">Copia JSON</button>
+        </div>
+        <div class="status-msg" id="torso-msg"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA PIERNA -->
+    <section id="pierna" class="panel">
+      <div class="card">
+        <h2>Ficha Pierna · Máquinas / Prensas</h2>
+        <div class="grid-2">
+          <div>
+            <label for="pierna-fecha">Fecha</label>
+            <input type="date" id="pierna-fecha" />
+          </div>
+          <div>
+            <label for="pierna-turno">Turno / Hora / Enfoque</label>
+            <input type="text" id="pierna-turno" placeholder="Ej. Tarde / Máquinas y Core" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" onclick="cargarUltima('pierna')">Cargar última sesión</button>
+          <button class="btn btn-secondary" type="button" onclick="limpiarFormulario('pierna')">Limpiar ficha</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ejercicios de la Sesión (4 Series por ejercicio)</h2>
+        <div id="pierna-ejercicios-container"></div>
+      </div>
+
+      <div class="card">
+        <h2>Cardio, Sensaciones y Articulaciones</h2>
+        <textarea id="pierna-notas" placeholder="Rodilla, lumbar, sensaciones..."></textarea>
+        <div class="checks">
+          <label><input type="checkbox" id="pierna-descanso" /> Día de descanso</label>
+          <label>Elíptica / Remo (min): <input type="number" id="pierna-cardio" min="0" style="width:76px; display:inline-block;" /></label>
+          <label><input type="checkbox" id="pierna-sin-molestias" /> Rodilla y lumbar sin molestias</label>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" onclick="guardarSesion('pierna')">Guardar Entrenamiento</button>
+          <button class="btn btn-secondary" type="button" onclick="exportarJSON()">Copia JSON</button>
+        </div>
+        <div class="status-msg" id="pierna-msg"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA HISTORIAL -->
+    <section id="historial" class="panel">
+      <div class="card">
+        <h2>Historial Guardado en el Móvil</h2>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" onclick="exportarJSON()">Descargar copia (.json)</button>
+          <button class="btn btn-danger" type="button" onclick="borrarTodoHistorial()">Borrar historial</button>
+        </div>
+        <div style="margin-top:10px;">
+          <label for="importFile">Restaurar copia de seguridad (.json)</label>
+          <input type="file" id="importFile" accept=".json,application/json" onchange="importarJSON(event)" />
+        </div>
+        <div class="status-msg" id="hist-msg"></div>
+      </div>
+      <div id="historial-lista"></div>
+    </section>
+  </main>
+
+  <div class="timer-bar">
+    <div>
+      <div style="font-size:0.72rem; color:var(--muted);">Descanso</div>
+      <div class="timer-display" id="timerDisplay">01:30</div>
+    </div>
+    <div class="timer-btns">
+      <button type="button" onclick="setTimer(60)">60s</button>
+      <button type="button" onclick="setTimer(90)">90s</button>
+      <button type="button" onclick="setTimer(120)">120s</button>
+      <button type="button" onclick="toggleTimer()" id="timerToggleBtn">Iniciar</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_HISTORY = "fitlog_bilbo_pierna_history_v1";
+    const STORAGE_KEY_DRAFT = "fitlog_bilbo_pierna_draft_v1";
+
+    function crearFilaEjercicio(idPrefix, index, numSeries, placeholderName) {
+      let setsHtml = "";
+      for (let s = 1; s <= numSeries; s++) {
+        setsHtml += `
+          <div class="set-box">
+            <div class="set-title">Serie ${s}</div>
+            <div class="kg-reps">
+              <input type="number" step="0.5" min="0" placeholder="Kg" data-field="${idPrefix}-s${s}-kg" />
+              <input type="number" step="1" min="0" placeholder="Reps" data-field="${idPrefix}-s${s}-reps" />
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="exercise-row">
+          <div class="exercise-header">
+            <span class="num-pill">${index}</span>
+            <input type="text" placeholder="${placeholderName}" data-field="${idPrefix}-nombre" />
+          </div>
+          <div class="sets-grid">${setsHtml}</div>
+          <input type="text" placeholder="Notas / RIR / sensación..." data-field="${idPrefix}-nota" />
+        </div>
+      `;
+    }
+
+    function construirFormularios() {
+      const hoy = new Date().toISOString().split("T")[0];
+      document.getElementById("torso-fecha").value = hoy;
+      document.getElementById("pierna-fecha").value = hoy;
+
+      document.getElementById("torso-bilbo-container").innerHTML =
+        crearFilaEjercicio("torso-bilbo", 1, 4, "Ejercicio Principal Bilbo (1 Bilbo + 3 extra)");
+
+      let compHtml = "";
+      for (let i = 1; i <= 2; i++) {
+        compHtml += crearFilaEjercicio(`torso-comp-${i}`, i, 3, `Complementario ${i} (mismo grupo)`);
+      }
+      document.getElementById("torso-comp-container").innerHTML = compHtml;
+
+      let secHtml = "";
+      for (let i = 1; i <= 4; i++) {
+        secHtml += crearFilaEjercicio(`torso-sec-${i}`, i, 3, `Ejercicio 2.º grupo ${i}`);
+      }
+      document.getElementById("torso-sec-container").innerHTML = secHtml;
+
+      let piernaHtml = "";
+      for (let i = 1; i <= 7; i++) {
+        piernaHtml += crearFilaEjercicio(`pierna-ej-${i}`, i, 4, `Ejercicio pierna / máquina ${i}`);
+      }
+      document.getElementById("pierna-ejercicios-container").innerHTML = piernaHtml;
+
+      document.querySelectorAll("input, select, textarea").forEach((el) => {
+        el.addEventListener("input", guardarBorrador);
+        el.addEventListener("change", guardarBorrador);
+      });
+    }
+
+    function obtenerDatosFormulario(tipo) {
+      const panel = document.getElementById(tipo);
+      const campos = {};
+      panel.querySelectorAll("[data-field], input, select, textarea").forEach((el) => {
+        const key = el.dataset.field || el.id;
+        if (!key) return;
+        if (el.type === "checkbox") {
+          campos[key] = el.checked;
+        } else {
+          campos[key] = el.value;
+        }
+      });
+      return campos;
+    }
+
+    function aplicarDatosFormulario(tipo, datos) {
+      if (!datos) return;
+      const panel = document.getElementById(tipo);
+      panel.querySelectorAll("[data-field], input, select, textarea").forEach((el) => {
+        const key = el.dataset.field || el.id;
+        if (!key || !(key in datos)) return;
+        if (el.type === "checkbox") {
+          el.checked = Boolean(datos[key]);
+        } else {
+          el.value = datos[key];
+        }
+      });
+    }
+
+    function guardarBorrador() {
+      const borrador = {
+        torso: obtenerDatosFormulario("torso"),
+        pierna: obtenerDatosFormulario("pierna")
+      };
+      localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(borrador));
+      const badge = document.getElementById("saveBadge");
+      badge.textContent = "Guardado ✓";
+      setTimeout(() => {
+        badge.textContent = "Guardado local";
+      }, 1200);
+    }
+
+    function cargarBorrador() {
+      const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
+      if (!raw) return;
+      try {
+        const draft = JSON.parse(raw);
+        if (draft.torso) aplicarDatosFormulario("torso", draft.torso);
+        if (draft.pierna) aplicarDatosFormulario("pierna", draft.pierna);
+      } catch (e) {}
+    }
+
+    function obtenerHistorial() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function guardarSesion(tipo) {
+      const historial = obtenerHistorial();
+      const sesion = {
+        id: Date.now(),
+        tipo,
+        guardadoEn: new Date().toISOString(),
+        datos: obtenerDatosFormulario(tipo)
+      };
+      historial.unshift(sesion);
+      localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(historial));
+      guardarBorrador();
+      const msg = document.getElementById(`${tipo}-msg`);
+      msg.textContent = "Entrenamiento guardado en el historial de tu móvil.";
+      renderHistorial();
+    }
+
+    function cargarUltima(tipo) {
+      const historial = obtenerHistorial().filter((item) => item.tipo === tipo);
+      const msg = document.getElementById(`${tipo}-msg`);
+      if (!historial.length) {
+        msg.textContent = "Aún no tienes sesiones guardadas de este tipo.";
+        return;
+      }
+      aplicarDatosFormulario(tipo, historial[0].datos);
+      guardarBorrador();
+      msg.textContent = "Última sesión cargada como referencia.";
+    }
+
+    function limpiarFormulario(tipo) {
+      const hoy = new Date().toISOString().split("T")[0];
+      const panel = document.getElementById(tipo);
+      panel.querySelectorAll("input, select, textarea").forEach((el) => {
+        if (el.type === "checkbox") el.checked = false;
+        else if (el.type === "date") el.value = hoy;
+        else el.value = "";
+      });
+      guardarBorrador();
+    }
+
+    function renderHistorial() {
+      const cont = document.getElementById("historial-lista");
+      const historial = obtenerHistorial();
+      if (!historial.length) {
+        cont.innerHTML = `<div class="card"><p style="color:var(--muted); margin:0;">No hay entrenamientos guardados todavía.</p></div>`;
+        return;
+      }
+
+      cont.innerHTML = historial.map((item) => {
+        const d = item.datos || {};
+        const fecha = d[`${item.tipo}-fecha`] || item.guardadoEn.split("T")[0];
+        const notas = d[`${item.tipo}-notas`] || "";
+        const resumen = Object.entries(d)
+          .filter(([k, v]) => v !== "" && v !== false && !k.endsWith("-fecha") && !k.endsWith("-notas"))
+          .slice(0, 12)
+          .map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`)
+          .join("");
+
+        return `
+          <div class="history-item">
+            <div class="history-top">
+              <strong>${item.tipo === "torso" ? "TORSO BILBO" : "PIERNA"} · ${fecha}</strong>
+              <button class="btn btn-danger" style="padding:5px 9px; font-size:0.78rem;" onclick="eliminarSesion(${item.id})">Eliminar</button>
+            </div>
+            ${notas ? `<div style="font-size:0.86rem; color:var(--accent); margin-bottom:6px;">${notas}</div>` : ""}
+            <div style="font-size:0.8rem; color:var(--muted);">${resumen || "Sin campos rellenos"}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function eliminarSesion(id) {
+      const nuevo = obtenerHistorial().filter((item) => item.id !== id);
+      localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(nuevo));
+      renderHistorial();
+    }
+
+    function borrarTodoHistorial() {
+      localStorage.removeItem(STORAGE_KEY_HISTORY);
+      renderHistorial();
+      document.getElementById("hist-msg").textContent = "Historial borrado.";
+    }
+
+    function exportarJSON() {
+      const payload = {
+        borrador: JSON.parse(localStorage.getItem(STORAGE_KEY_DRAFT) || "{}"),
+        historial: obtenerHistorial()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `fitlog-backup-${new Date().toISOString().split("T")[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.historial)) {
+            localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(data.historial));
+          }
+          if (data.borrador) {
+            localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(data.borrador));
+            cargarBorrador();
+          }
+          renderHistorial();
+          document.getElementById("hist-msg").textContent = "Copia restaurada correctamente.";
+        } catch (err) {
+          document.getElementById("hist-msg").textContent = "Archivo JSON no válido.";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Pestañas
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Temporizador descanso
+    let timerSeconds = 90;
+    let timerInterval = null;
+
+    function actualizarTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    function setTimer(seg) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("timerToggleBtn").textContent = "Iniciar";
+      timerSeconds = seg;
+      actualizarTimerUI();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timerToggleBtn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "Iniciar";
+        return;
+      }
+      btn.textContent = "Pausar";
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          actualizarTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = "Iniciar";
+          if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
+        }
+      }, 1000);
+    }
+
+    construirFormularios();
+    cargarBorrador();
+    renderHistorial();
+    actualizarTimerUI();
+  </script>
+</body>
+</html>
