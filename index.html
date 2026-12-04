@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
   <title>FitLog Bilbo &amp; Pierna</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
+      --bg: #0b1120;
+      --card: #162033;
+      --card-2: #0f172a;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
-      --border: #334155;
+      --warning: #f59e0b;
+      --border: #2b3a55;
       --danger: #ef4444;
     }
 
@@ -26,34 +28,37 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 90px;
+      padding-bottom: 96px;
+      overflow-x: hidden;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(11, 17, 32, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 12px;
     }
 
     h1 {
-      margin: 0 0 10px 0;
-      font-size: 1.15rem;
+      margin: 0 0 8px 0;
+      font-size: 1.08rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .badge {
-      font-size: 0.72rem;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
+      font-size: 0.7rem;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
       padding: 3px 8px;
       border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      white-space: nowrap;
     }
 
     .tabs {
@@ -66,21 +71,21 @@
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 9px 6px;
+      padding: 9px 4px;
       border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.85rem;
+      font-weight: 700;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
     .tab-btn.active {
       background: var(--accent);
-      color: #082f49;
+      color: #062538;
       border-color: var(--accent);
     }
 
     main {
-      padding: 14px 16px;
+      padding: 12px;
       max-width: 780px;
       margin: 0 auto;
     }
@@ -97,31 +102,37 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
     }
 
     .card h2 {
       margin: 0 0 10px 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--accent);
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr;
       gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       margin-bottom: 4px;
     }
@@ -138,10 +149,11 @@
       border-radius: 9px;
       padding: 9px 10px;
       font-size: 0.95rem;
+      min-width: 0;
     }
 
     textarea {
-      min-height: 68px;
+      min-height: 64px;
       resize: vertical;
     }
 
@@ -164,79 +176,89 @@
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 800;
       min-width: 28px;
       height: 28px;
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      flex-shrink: 0;
     }
 
     .sets-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .sets-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
     }
 
     .set-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px;
+      padding: 7px;
+      min-width: 0;
     }
 
     .set-title {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .kg-reps {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 5px;
     }
 
     .kg-reps input {
-      padding: 7px 6px;
-      font-size: 0.9rem;
+      padding: 7px 4px;
+      font-size: 0.88rem;
       text-align: center;
     }
 
     .checks {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+      flex-direction: column;
+      gap: 8px;
       margin-top: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .checks label {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 6px;
       color: var(--text);
       margin: 0;
+      flex-wrap: wrap;
     }
 
     .actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     button.btn {
       border: none;
-      border-radius: 11px;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 11px 10px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
+      min-width: 0;
     }
 
     .btn-primary {
@@ -245,7 +267,7 @@
     }
 
     .btn-secondary {
-      background: var(--card);
+      background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
@@ -256,48 +278,26 @@
       border: 1px solid rgba(239, 68, 68, 0.4);
     }
 
-    .timer-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #090d16;
-      border-top: 1px solid var(--border);
-      padding: 10px 16px;
+    .file-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      z-index: 30;
-    }
-
-    .timer-display {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-btns {
-      display: flex;
+      flex-direction: column;
       gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
-    .timer-btns button {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
+    .file-row input[type="file"] {
+      width: 100%;
+      max-width: 100%;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .history-item {
-      background: var(--card-2);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 12px;
       margin-bottom: 10px;
     }
@@ -305,16 +305,91 @@
     .history-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
       margin-bottom: 6px;
     }
 
+    .history-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .history-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .history-ex {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .history-ex strong {
+      color: var(--accent);
+    }
+
+    .history-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
     .status-msg {
       margin-top: 8px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: #86efac;
-      min-height: 20px;
+      min-height: 18px;
+      word-break: break-word;
+    }
+
+    .timer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #070c17;
+      border-top: 1px solid var(--border);
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 30;
+    }
+
+    .timer-display {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-btns {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .timer-btns button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
@@ -343,7 +418,7 @@
           </div>
           <div>
             <label for="torso-turno">Turno / Hora</label>
-            <input type="text" id="torso-turno" placeholder="Ej. Mañana / 10:00" />
+            <input type="text" id="torso-turno" placeholder="Ej. Tarde / 15:30" />
           </div>
           <div>
             <label for="torso-grupo2">2.º Grupo Muscular</label>
@@ -362,7 +437,7 @@
       </div>
 
       <div class="card">
-        <h2>Bloque 1 · Principal Bilbo + 3 Series Extra (8-10 reps)</h2>
+        <h2>Bloque 1 · Principal Bilbo + 3 Series Extra</h2>
         <div id="torso-bilbo-container"></div>
       </div>
 
@@ -381,12 +456,12 @@
         <textarea id="torso-notas" placeholder="Sensaciones, RIR, molestias..."></textarea>
         <div class="checks">
           <label><input type="checkbox" id="torso-descanso" /> Día de descanso</label>
-          <label>Elíptica / Remo (min): <input type="number" id="torso-cardio" min="0" style="width:76px; display:inline-block;" /></label>
+          <label>Elíptica / Remo (min): <input type="number" id="torso-cardio" min="0" style="width:76px;" /></label>
           <label><input type="checkbox" id="torso-sin-molestias" /> Sin molestias articulares</label>
         </div>
         <div class="actions">
           <button class="btn btn-primary" type="button" onclick="guardarSesion('torso')">Guardar Entrenamiento</button>
-          <button class="btn btn-secondary" type="button" onclick="exportarJSON()">Copia JSON</button>
+          <button class="btn btn-secondary" type="button" onclick="copiarRespaldoTexto('torso-msg')">Copiar respaldo</button>
         </div>
         <div class="status-msg" id="torso-msg"></div>
       </div>
@@ -403,7 +478,7 @@
           </div>
           <div>
             <label for="pierna-turno">Turno / Hora / Enfoque</label>
-            <input type="text" id="pierna-turno" placeholder="Ej. Tarde / Máquinas y Core" />
+            <input type="text" id="pierna-turno" placeholder="Ej. Tarde / Máquinas" />
           </div>
         </div>
         <div class="actions">
@@ -422,12 +497,12 @@
         <textarea id="pierna-notas" placeholder="Rodilla, lumbar, sensaciones..."></textarea>
         <div class="checks">
           <label><input type="checkbox" id="pierna-descanso" /> Día de descanso</label>
-          <label>Elíptica / Remo (min): <input type="number" id="pierna-cardio" min="0" style="width:76px; display:inline-block;" /></label>
+          <label>Elíptica / Remo (min): <input type="number" id="pierna-cardio" min="0" style="width:76px;" /></label>
           <label><input type="checkbox" id="pierna-sin-molestias" /> Rodilla y lumbar sin molestias</label>
         </div>
         <div class="actions">
           <button class="btn btn-primary" type="button" onclick="guardarSesion('pierna')">Guardar Entrenamiento</button>
-          <button class="btn btn-secondary" type="button" onclick="exportarJSON()">Copia JSON</button>
+          <button class="btn btn-secondary" type="button" onclick="copiarRespaldoTexto('pierna-msg')">Copiar respaldo</button>
         </div>
         <div class="status-msg" id="pierna-msg"></div>
       </div>
@@ -438,22 +513,37 @@
       <div class="card">
         <h2>Historial Guardado en el Móvil</h2>
         <div class="actions">
-          <button class="btn btn-secondary" type="button" onclick="exportarJSON()">Descargar copia (.json)</button>
+          <button class="btn btn-secondary" type="button" onclick="copiarRespaldoTexto('hist-msg')">Copiar texto respaldo</button>
           <button class="btn btn-danger" type="button" onclick="borrarTodoHistorial()">Borrar historial</button>
         </div>
-        <div style="margin-top:10px;">
-          <label for="importFile">Restaurar copia de seguridad (.json)</label>
-          <input type="file" id="importFile" accept=".json,application/json" onchange="importarJSON(event)" />
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" onclick="exportarJSON()">Descargar .json</button>
+          <button class="btn btn-secondary" type="button" onclick="toggleRestaurarTexto()">Pegar respaldo</button>
+        </div>
+
+        <div id="pegarRespaldoBox" style="display:none; margin-top:10px;">
+          <label for="textoRespaldoInput">Pega aquí tu texto de respaldo guardado</label>
+          <textarea id="textoRespaldoInput" placeholder="Pega aquí el texto JSON..."></textarea>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" onclick="restaurarDesdeTexto()">Restaurar texto</button>
+            <button class="btn btn-secondary" type="button" onclick="toggleRestaurarTexto(false)">Cerrar</button>
+          </div>
+        </div>
+
+        <div class="file-row">
+          <label for="importFile">Restaurar archivo .json</label>
+          <input type="file" id="importFile" accept=".json,application/json,text/plain" onchange="importarJSON(event)" />
         </div>
         <div class="status-msg" id="hist-msg"></div>
       </div>
+
       <div id="historial-lista"></div>
     </section>
   </main>
 
   <div class="timer-bar">
     <div>
-      <div style="font-size:0.72rem; color:var(--muted);">Descanso</div>
+      <div style="font-size:0.7rem; color:var(--muted);">Descanso</div>
       <div class="timer-display" id="timerDisplay">01:30</div>
     </div>
     <div class="timer-btns">
@@ -467,6 +557,24 @@
   <script>
     const STORAGE_KEY_HISTORY = "fitlog_bilbo_pierna_history_v1";
     const STORAGE_KEY_DRAFT = "fitlog_bilbo_pierna_draft_v1";
+    const expandedSessions = new Set();
+
+    const EJERCICIOS_MAP = [
+      { prefix: "torso-bilbo", label: "Bilbo principal", series: 4 },
+      { prefix: "torso-comp-1", label: "Complementario 1", series: 3 },
+      { prefix: "torso-comp-2", label: "Complementario 2", series: 3 },
+      { prefix: "torso-sec-1", label: "2.º grupo · Ej. 1", series: 3 },
+      { prefix: "torso-sec-2", label: "2.º grupo · Ej. 2", series: 3 },
+      { prefix: "torso-sec-3", label: "2.º grupo · Ej. 3", series: 3 },
+      { prefix: "torso-sec-4", label: "2.º grupo · Ej. 4", series: 3 },
+      { prefix: "pierna-ej-1", label: "Pierna · Ej. 1", series: 4 },
+      { prefix: "pierna-ej-2", label: "Pierna · Ej. 2", series: 4 },
+      { prefix: "pierna-ej-3", label: "Pierna · Ej. 3", series: 4 },
+      { prefix: "pierna-ej-4", label: "Pierna · Ej. 4", series: 4 },
+      { prefix: "pierna-ej-5", label: "Pierna · Ej. 5", series: 4 },
+      { prefix: "pierna-ej-6", label: "Pierna · Ej. 6", series: 4 },
+      { prefix: "pierna-ej-7", label: "Pierna · Ej. 7", series: 4 }
+    ];
 
     function crearFilaEjercicio(idPrefix, index, numSeries, placeholderName) {
       let setsHtml = "";
@@ -520,6 +628,7 @@
       document.getElementById("pierna-ejercicios-container").innerHTML = piernaHtml;
 
       document.querySelectorAll("input, select, textarea").forEach((el) => {
+        if (el.id === "textoRespaldoInput" || el.id === "importFile") return;
         el.addEventListener("input", guardarBorrador);
         el.addEventListener("change", guardarBorrador);
       });
@@ -531,11 +640,7 @@
       panel.querySelectorAll("[data-field], input, select, textarea").forEach((el) => {
         const key = el.dataset.field || el.id;
         if (!key) return;
-        if (el.type === "checkbox") {
-          campos[key] = el.checked;
-        } else {
-          campos[key] = el.value;
-        }
+        campos[key] = el.type === "checkbox" ? el.checked : el.value;
       });
       return campos;
     }
@@ -562,7 +667,8 @@
       localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(borrador));
       const badge = document.getElementById("saveBadge");
       badge.textContent = "Guardado ✓";
-      setTimeout(() => {
+      clearTimeout(window._badgeTimeout);
+      window._badgeTimeout = setTimeout(() => {
         badge.textContent = "Guardado local";
       }, 1200);
     }
@@ -597,7 +703,7 @@
       localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(historial));
       guardarBorrador();
       const msg = document.getElementById(`${tipo}-msg`);
-      msg.textContent = "Entrenamiento guardado en el historial de tu móvil.";
+      msg.textContent = "Entrenamiento guardado en el Historial.";
       renderHistorial();
     }
 
@@ -610,7 +716,7 @@
       }
       aplicarDatosFormulario(tipo, historial[0].datos);
       guardarBorrador();
-      msg.textContent = "Última sesión cargada como referencia.";
+      msg.textContent = "Última sesión cargada en la ficha.";
     }
 
     function limpiarFormulario(tipo) {
@@ -624,6 +730,145 @@
       guardarBorrador();
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatearSesionLegible(item) {
+      const d = item.datos || {};
+      const tipoLabel = item.tipo === "torso" ? "TORSO BILBO" : "PIERNA";
+      const fecha = d[`${item.tipo}-fecha`] || item.guardadoEn.split("T")[0];
+      const turno = d[`${item.tipo}-turno`] || "";
+      const grupo2 = d["torso-grupo2"] || "";
+      const notas = d[`${item.tipo}-notas`] || "";
+      const cardio = d[`${item.tipo}-cardio`] || "";
+      const descanso = Boolean(d[`${item.tipo}-descanso`]);
+      const sinMolestias = Boolean(d[`${item.tipo}-sin-molestias`]);
+
+      const ejercicios = [];
+      for (const ej of EJERCICIOS_MAP) {
+        if (!ej.prefix.startsWith(item.tipo)) continue;
+        const nombre = (d[`${ej.prefix}-nombre`] || "").trim();
+        const notaEj = (d[`${ej.prefix}-nota`] || "").trim();
+        const seriesTxt = [];
+        for (let s = 1; s <= ej.series; s++) {
+          const kg = (d[`${ej.prefix}-s${s}-kg`] || "").toString().trim();
+          const reps = (d[`${ej.prefix}-s${s}-reps`] || "").toString().trim();
+          if (kg || reps) {
+            seriesTxt.push(`S${s}: ${kg || "-"} kg × ${reps || "-"}`);
+          }
+        }
+        if (nombre || seriesTxt.length || notaEj) {
+          ejercicios.push({
+            titulo: nombre || ej.label,
+            series: seriesTxt.join(" · "),
+            nota: notaEj
+          });
+        }
+      }
+
+      const metaPartes = [];
+      if (turno) metaPartes.push(turno);
+      if (item.tipo === "torso" && grupo2) metaPartes.push(`2.º: ${grupo2}`);
+      if (cardio) metaPartes.push(`Cardio: ${cardio} min`);
+      if (descanso) metaPartes.push("Descanso");
+      if (sinMolestias) metaPartes.push("Sin molestias");
+
+      return { tipoLabel, fecha, meta: metaPartes.join(" · "), notas, ejercicios };
+    }
+
+    function sesionATextoPlano(item) {
+      const f = formatearSesionLegible(item);
+      const lineas = [`${f.tipoLabel} (${f.fecha})`];
+      if (f.meta) lineas.push(f.meta);
+      for (const ej of f.ejercicios) {
+        lineas.push(`- ${ej.titulo}${ej.series ? ": " + ej.series : ""}${ej.nota ? " [" + ej.nota + "]" : ""}`);
+      }
+      if (f.notas) lineas.push(`Notas: ${f.notas}`);
+      return lineas.join("\n");
+    }
+
+    function toggleExpandirSesion(id) {
+      if (expandedSessions.has(id)) {
+        expandedSessions.delete(id);
+      } else {
+        expandedSessions.add(id);
+      }
+      renderHistorial();
+    }
+
+    function copiarTextoSeguro(texto, msgId, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => {
+          document.getElementById(msgId).textContent = okMsg;
+        }).catch(() => {
+          mostrarCajaRespaldoConTexto(texto, msgId);
+        });
+      } else {
+        mostrarCajaRespaldoConTexto(texto, msgId);
+      }
+    }
+
+    function mostrarCajaRespaldoConTexto(texto, msgId) {
+      const box = document.getElementById("pegarRespaldoBox");
+      const input = document.getElementById("textoRespaldoInput");
+      box.style.display = "block";
+      input.value = texto;
+      input.focus();
+      input.select();
+      document.getElementById(msgId).textContent = "Texto listo en el recuadro: mantén pulsado y copia.";
+    }
+
+    function copiarSesionTexto(id) {
+      const item = obtenerHistorial().find((x) => x.id === id);
+      if (!item) return;
+      copiarTextoSeguro(sesionATextoPlano(item), "hist-msg", "Sesión copiada en texto limpio.");
+    }
+
+    function copiarRespaldoTexto(msgId) {
+      const payload = {
+        borrador: JSON.parse(localStorage.getItem(STORAGE_KEY_DRAFT) || "{}"),
+        historial: obtenerHistorial()
+      };
+      copiarTextoSeguro(JSON.stringify(payload), msgId, "Copia de seguridad copiada al portapapeles.");
+    }
+
+    function toggleRestaurarTexto(forceState) {
+      const box = document.getElementById("pegarRespaldoBox");
+      const next = typeof forceState === "boolean" ? forceState : box.style.display === "none";
+      box.style.display = next ? "block" : "none";
+    }
+
+    function aplicarDatosRespaldo(rawText, msgId) {
+      try {
+        const data = JSON.parse(rawText);
+        if (Array.isArray(data.historial)) {
+          localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(data.historial));
+        }
+        if (data.borrador) {
+          localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(data.borrador));
+          cargarBorrador();
+        }
+        renderHistorial();
+        document.getElementById(msgId).textContent = "Copia restaurada correctamente.";
+      } catch (err) {
+        document.getElementById(msgId).textContent = "El texto o archivo no tiene un formato válido.";
+      }
+    }
+
+    function restaurarDesdeTexto() {
+      const raw = document.getElementById("textoRespaldoInput").value.trim();
+      if (!raw) {
+        document.getElementById("hist-msg").textContent = "Pega primero el texto de respaldo.";
+        return;
+      }
+      aplicarDatosRespaldo(raw, "hist-msg");
+    }
+
     function renderHistorial() {
       const cont = document.getElementById("historial-lista");
       const historial = obtenerHistorial();
@@ -633,23 +878,40 @@
       }
 
       cont.innerHTML = historial.map((item) => {
-        const d = item.datos || {};
-        const fecha = d[`${item.tipo}-fecha`] || item.guardadoEn.split("T")[0];
-        const notas = d[`${item.tipo}-notas`] || "";
-        const resumen = Object.entries(d)
-          .filter(([k, v]) => v !== "" && v !== false && !k.endsWith("-fecha") && !k.endsWith("-notas"))
-          .slice(0, 12)
-          .map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`)
-          .join("");
+        const f = formatearSesionLegible(item);
+        const isOpen = expandedSessions.has(item.id);
+        const visibles = isOpen ? f.ejercicios : f.ejercicios.slice(0, 3);
+        const ocultos = f.ejercicios.length - visibles.length;
+
+        const ejHtml = visibles.length
+          ? visibles.map((ej) => `
+              <div class="history-ex">
+                <strong>${escapeHtml(ej.titulo)}</strong>
+                ${ej.series ? `<div>${escapeHtml(ej.series)}</div>` : ""}
+                ${ej.nota ? `<div style="color:var(--muted); font-size:0.78rem;">Nota: ${escapeHtml(ej.nota)}</div>` : ""}
+              </div>
+            `).join("")
+          : `<div class="history-ex" style="color:var(--muted);">Sin series anotadas en esta sesión.</div>`;
 
         return `
           <div class="history-item">
             <div class="history-top">
-              <strong>${item.tipo === "torso" ? "TORSO BILBO" : "PIERNA"} · ${fecha}</strong>
-              <button class="btn btn-danger" style="padding:5px 9px; font-size:0.78rem;" onclick="eliminarSesion(${item.id})">Eliminar</button>
+              <div>
+                <div class="history-title">${escapeHtml(f.tipoLabel)} · ${escapeHtml(f.fecha)}</div>
+                ${f.meta ? `<div class="history-sub">${escapeHtml(f.meta)}</div>` : ""}
+              </div>
+              <button class="btn btn-danger" style="padding:6px 9px; font-size:0.76rem;" onclick="eliminarSesion(${item.id})">Borrar</button>
             </div>
-            ${notas ? `<div style="font-size:0.86rem; color:var(--accent); margin-bottom:6px;">${notas}</div>` : ""}
-            <div style="font-size:0.8rem; color:var(--muted);">${resumen || "Sin campos rellenos"}</div>
+            ${f.notas ? `<div style="font-size:0.84rem; color:#fde68a; margin-bottom:8px;">${escapeHtml(f.notas)}</div>` : ""}
+            ${ejHtml}
+            ${(f.ejercicios.length > 3 || isOpen) ? `
+              <button class="btn btn-secondary" style="width:100%; padding:8px; font-size:0.82rem; margin-top:4px;" onclick="toggleExpandirSesion(${item.id})">
+                ${isOpen ? "Ver menos" : `Ver sesión completa (+${ocultos} más)`}
+              </button>
+            ` : ""}
+            <div class="history-actions">
+              <button class="btn btn-secondary" style="flex:1; padding:8px; font-size:0.8rem;" onclick="copiarSesionTexto(${item.id})">Copiar sesión</button>
+            </div>
           </div>
         `;
       }).join("");
@@ -658,11 +920,13 @@
     function eliminarSesion(id) {
       const nuevo = obtenerHistorial().filter((item) => item.id !== id);
       localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(nuevo));
+      expandedSessions.delete(id);
       renderHistorial();
     }
 
     function borrarTodoHistorial() {
       localStorage.removeItem(STORAGE_KEY_HISTORY);
+      expandedSessions.clear();
       renderHistorial();
       document.getElementById("hist-msg").textContent = "Historial borrado.";
     }
@@ -672,13 +936,20 @@
         borrador: JSON.parse(localStorage.getItem(STORAGE_KEY_DRAFT) || "{}"),
         historial: obtenerHistorial()
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `fitlog-backup-${new Date().toISOString().split("T")[0]}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      try {
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `fitlog-backup-${new Date().toISOString().split("T")[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        document.getElementById("hist-msg").textContent = "Si tu móvil no descarga archivos aquí, usa 'Copiar texto respaldo'.";
+      } catch (e) {
+        copiarRespaldoTexto("hist-msg");
+      }
     }
 
     function importarJSON(event) {
@@ -686,37 +957,45 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
-        try {
-          const data = JSON.parse(e.target.result);
-          if (Array.isArray(data.historial)) {
-            localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(data.historial));
-          }
-          if (data.borrador) {
-            localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(data.borrador));
-            cargarBorrador();
-          }
-          renderHistorial();
-          document.getElementById("hist-msg").textContent = "Copia restaurada correctamente.";
-        } catch (err) {
-          document.getElementById("hist-msg").textContent = "Archivo JSON no válido.";
-        }
+        aplicarDatosRespaldo(e.target.result, "hist-msg");
       };
       reader.readAsText(file);
     }
 
-    // Pestañas
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById(btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "historial") {
+          renderHistorial();
+        }
       });
     });
 
-    // Temporizador descanso
     let timerSeconds = 90;
     let timerInterval = null;
+
+    function sonarAviso() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 880;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => {
+          osc.stop();
+          ctx.close();
+        }, 220);
+      } catch (e) {}
+    }
 
     function actualizarTimerUI() {
       const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
@@ -750,6 +1029,7 @@
           timerInterval = null;
           btn.textContent = "Iniciar";
           if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
+          sonarAviso();
         }
       }, 1000);
     }
