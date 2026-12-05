@@ -561,6 +561,7 @@
               <option value="Hombro">Hombro</option>
               <option value="Bíceps">Bíceps</option>
               <option value="Tríceps">Tríceps</option>
+              <option value="Antebrazo">Antebrazo</option>
             </select>
           </div>
         </div>
@@ -571,17 +572,17 @@
       </div>
 
       <div class="card">
-        <h2>Bloque 1 · Principal Bilbo + 3 Series Extra</h2>
+        <h2 id="titulo-bloque1-bilbo">Bloque 1 · Principal Bilbo + 3 Series Extra</h2>
         <div id="torso-bilbo-container"></div>
       </div>
 
       <div class="card">
-        <h2>Bloque 1 · Complementarios (Mismo grupo · 3 Series)</h2>
+        <h2 id="titulo-bloque1-comp">Bloque 1 · Complementarios (Mismo grupo · 3 Series)</h2>
         <div id="torso-comp-container"></div>
       </div>
 
       <div class="card">
-        <h2>Bloque 2 · Segundo Grupo Muscular (3 Series)</h2>
+        <h2 id="titulo-bloque2-sec">Bloque 2 · Segundo Grupo Muscular (3 Series)</h2>
         <div id="torso-sec-container"></div>
       </div>
 
@@ -710,6 +711,20 @@
       { prefix: "pierna-ej-7", label: "Pierna · Ej. 7", series: 4 }
     ];
 
+    function actualizarTitulosGruposTorso() {
+      const g1 = (document.getElementById("torso-grupo1")?.value || "").trim();
+      const g2 = (document.getElementById("torso-grupo2")?.value || "").trim();
+
+      const base1 = g1 || "Bloque 1";
+      document.getElementById("titulo-bloque1-bilbo").textContent =
+        `${base1} · Principal Bilbo + 3 Series Extra`;
+      document.getElementById("titulo-bloque1-comp").textContent =
+        `${base1} · Complementarios (Mismo grupo · 3 Series)`;
+      document.getElementById("titulo-bloque2-sec").textContent = g2
+        ? `${g2} (3 Series)`
+        : "Bloque 2 · Segundo Grupo Muscular (3 Series)";
+    }
+
     function abrirModalBilbo() {
       document.getElementById("bilboModal").classList.add("open");
     }
@@ -781,11 +796,16 @@
       }
       document.getElementById("pierna-ejercicios-container").innerHTML = piernaHtml;
 
+      document.getElementById("torso-grupo1").addEventListener("change", actualizarTitulosGruposTorso);
+      document.getElementById("torso-grupo2").addEventListener("change", actualizarTitulosGruposTorso);
+
       document.querySelectorAll("input, select, textarea").forEach((el) => {
         if (el.id === "textoRespaldoInput" || el.id === "importFile") return;
         el.addEventListener("input", guardarBorrador);
         el.addEventListener("change", guardarBorrador);
       });
+
+      actualizarTitulosGruposTorso();
     }
 
     function obtenerDatosFormulario(tipo) {
@@ -811,6 +831,9 @@
           el.value = datos[key];
         }
       });
+      if (tipo === "torso") {
+        actualizarTitulosGruposTorso();
+      }
     }
 
     function guardarBorrador() {
@@ -881,6 +904,9 @@
         else if (el.type === "date") el.value = hoy;
         else el.value = "";
       });
+      if (tipo === "torso") {
+        actualizarTitulosGruposTorso();
+      }
       guardarBorrador();
     }
 
