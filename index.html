@@ -540,8 +540,8 @@
             <input type="date" id="torso-fecha" />
           </div>
           <div>
-            <label for="torso-turno">Turno / Hora</label>
-            <input type="text" id="torso-turno" placeholder="Ej. Tarde / 15:30" />
+            <label for="torso-turno">Hora</label>
+            <input type="text" id="torso-turno" placeholder="Ej. 15:30" />
           </div>
         </div>
         <div class="grid-2" style="margin-top:8px;">
@@ -612,8 +612,8 @@
             <input type="date" id="pierna-fecha" />
           </div>
           <div>
-            <label for="pierna-turno">Turno / Hora / Enfoque</label>
-            <input type="text" id="pierna-turno" placeholder="Ej. Tarde / Máquinas" />
+            <label for="pierna-turno">Hora</label>
+            <input type="text" id="pierna-turno" placeholder="Ej. 15:30" />
           </div>
         </div>
         <div class="actions">
@@ -708,7 +708,9 @@
       { prefix: "pierna-ej-4", label: "Pierna · Ej. 4", series: 4 },
       { prefix: "pierna-ej-5", label: "Pierna · Ej. 5", series: 4 },
       { prefix: "pierna-ej-6", label: "Pierna · Ej. 6", series: 4 },
-      { prefix: "pierna-ej-7", label: "Pierna · Ej. 7", series: 4 }
+      { prefix: "pierna-ej-7", label: "Pierna · Ej. 7", series: 4 },
+      { prefix: "pierna-ej-8", label: "Pierna · Ej. 8", series: 4 },
+      { prefix: "pierna-ej-9", label: "Pierna · Ej. 9", series: 4 }
     ];
 
     function actualizarTitulosGruposTorso() {
@@ -791,7 +793,7 @@
       document.getElementById("torso-sec-container").innerHTML = secHtml;
 
       let piernaHtml = "";
-      for (let i = 1; i <= 7; i++) {
+      for (let i = 1; i <= 9; i++) {
         piernaHtml += crearFilaEjercicio(`pierna-ej-${i}`, i, 4, `Ejercicio pierna / máquina ${i}`);
       }
       document.getElementById("pierna-ejercicios-container").innerHTML = piernaHtml;
