@@ -704,14 +704,29 @@
         "Remo maquina",
         "Dominadas asistidas"
       ],
-      Hombro: [],
-      Bíceps: [],
+      Hombro: [
+        "Press militar con mancuernas",
+        "Press militar con barra",
+        "Elevaciones laterales",
+        "Elevaciones frontales",
+        "Pájaros"
+      ],
+      Bíceps: [
+        "Curl banco predicador",
+		"Curl alterno con mancuernas",
+		"Curl martillo",
+		"Cuenta 7"
+      ],
       Tríceps: [
         "Ext. polea tríceps",
         "Ext. Polea tras nuca",
         "Press francés maquina"
       ],
-      Antebrazo: [],
+      Antebrazo: [
+	  "Curl de muñeca con mancuerna",
+	  "Giros de muñeca con mancuerna",
+	  "Pinza dedos a disco"
+	  ],
       Pierna: [
         "Prensa inclinada",
         "Extensión cuádriceps discos",
@@ -752,11 +767,14 @@
       if (slotType === "g1") {
         return g1 ? (CATALOGO_EJERCICIOS[g1] || []) : [
           ...CATALOGO_EJERCICIOS.Pecho,
-          ...CATALOGO_EJERCICIOS.Espalda
+          ...CATALOGO_EJERCICIOS.Espalda,
+          ...CATALOGO_EJERCICIOS.Hombro
         ];
       }
       if (slotType === "g2") {
         return g2 ? (CATALOGO_EJERCICIOS[g2] || []) : [
+          ...CATALOGO_EJERCICIOS.Hombro,
+          ...CATALOGO_EJERCICIOS.Bíceps,
           ...CATALOGO_EJERCICIOS.Tríceps
         ];
       }
