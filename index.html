@@ -126,18 +126,6 @@
       gap: 8px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 520px) {
-      .grid-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
     label {
       display: block;
       font-size: 0.76rem;
@@ -178,6 +166,14 @@
       gap: 8px;
       align-items: center;
       margin-bottom: 8px;
+    }
+
+    .exercise-picker {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
     }
 
     .num-pill {
@@ -541,7 +537,7 @@
           </div>
           <div>
             <label for="torso-turno">Hora</label>
-            <input type="text" id="torso-turno" placeholder="Ej. 15:30" />
+            <input type="text" id="torso-turno" placeholder="Ej. 09:00" />
           </div>
         </div>
         <div class="grid-2" style="margin-top:8px;">
@@ -613,7 +609,7 @@
           </div>
           <div>
             <label for="pierna-turno">Hora</label>
-            <input type="text" id="pierna-turno" placeholder="Ej. 15:30" />
+            <input type="text" id="pierna-turno" placeholder="Ej. 12:00" />
           </div>
         </div>
         <div class="actions">
@@ -694,24 +690,129 @@
     const STORAGE_KEY_DRAFT = "fitlog_bilbo_pierna_draft_v1";
     const expandedSessions = new Set();
 
+    // Catálogo sincronizado con el Excel
+    const CATALOGO_EJERCICIOS = {
+      Pecho: [
+        "Press de banca",
+        "Press inclinado mancuernas",
+        "Maquina de cruces",
+        "Peck Deck"
+      ],
+      Espalda: [
+        "Jalón al pecho",
+        "Tirón a pecho maq. discos",
+        "Remo maquina",
+        "Dominadas asistidas"
+      ],
+      Hombro: [],
+      Bíceps: [],
+      Tríceps: [
+        "Ext. polea tríceps",
+        "Ext. Polea tras nuca",
+        "Press francés maquina"
+      ],
+      Antebrazo: [],
+      Pierna: [
+        "Prensa inclinada",
+        "Extensión cuádriceps discos",
+        "Extensión femoral",
+        "Aductor maquina",
+        "Abductor maquina",
+        "Prensa de glúteo",
+        "Prensa gemelos"
+      ]
+    };
+
     const EJERCICIOS_MAP = [
-      { prefix: "torso-bilbo", label: "Bilbo principal", series: 4 },
-      { prefix: "torso-comp-1", label: "Complementario 1", series: 3 },
-      { prefix: "torso-comp-2", label: "Complementario 2", series: 3 },
-      { prefix: "torso-sec-1", label: "2.º grupo · Ej. 1", series: 3 },
-      { prefix: "torso-sec-2", label: "2.º grupo · Ej. 2", series: 3 },
-      { prefix: "torso-sec-3", label: "2.º grupo · Ej. 3", series: 3 },
-      { prefix: "torso-sec-4", label: "2.º grupo · Ej. 4", series: 3 },
-      { prefix: "pierna-ej-1", label: "Pierna · Ej. 1", series: 4 },
-      { prefix: "pierna-ej-2", label: "Pierna · Ej. 2", series: 4 },
-      { prefix: "pierna-ej-3", label: "Pierna · Ej. 3", series: 4 },
-      { prefix: "pierna-ej-4", label: "Pierna · Ej. 4", series: 4 },
-      { prefix: "pierna-ej-5", label: "Pierna · Ej. 5", series: 4 },
-      { prefix: "pierna-ej-6", label: "Pierna · Ej. 6", series: 4 },
-      { prefix: "pierna-ej-7", label: "Pierna · Ej. 7", series: 4 },
-      { prefix: "pierna-ej-8", label: "Pierna · Ej. 8", series: 4 },
-      { prefix: "pierna-ej-9", label: "Pierna · Ej. 9", series: 4 }
+      { prefix: "torso-bilbo", label: "Bilbo principal", series: 4, slotType: "g1" },
+      { prefix: "torso-comp-1", label: "Complementario 1", series: 3, slotType: "g1" },
+      { prefix: "torso-comp-2", label: "Complementario 2", series: 3, slotType: "g1" },
+      { prefix: "torso-sec-1", label: "2.º grupo · Ej. 1", series: 3, slotType: "g2" },
+      { prefix: "torso-sec-2", label: "2.º grupo · Ej. 2", series: 3, slotType: "g2" },
+      { prefix: "torso-sec-3", label: "2.º grupo · Ej. 3", series: 3, slotType: "g2" },
+      { prefix: "torso-sec-4", label: "2.º grupo · Ej. 4", series: 3, slotType: "g2" },
+      { prefix: "pierna-ej-1", label: "Pierna · Ej. 1", series: 4, slotType: "pierna" },
+      { prefix: "pierna-ej-2", label: "Pierna · Ej. 2", series: 4, slotType: "pierna" },
+      { prefix: "pierna-ej-3", label: "Pierna · Ej. 3", series: 4, slotType: "pierna" },
+      { prefix: "pierna-ej-4", label: "Pierna · Ej. 4", series: 4, slotType: "pierna" },
+      { prefix: "pierna-ej-5", label: "Pierna · Ej. 5", series: 4, slotType: "pierna" },
+      { prefix: "pierna-ej-6", label: "Pierna · Ej. 6", series: 4, slotType: "pierna" },
+      { prefix: "pierna-ej-7", label: "Pierna · Ej. 7", series: 4, slotType: "pierna" },
+      { prefix: "pierna-ej-8", label: "Pierna · Ej. 8", series: 4, slotType: "pierna" },
+      { prefix: "pierna-ej-9", label: "Pierna · Ej. 9", series: 4, slotType: "pierna" }
     ];
+
+    function obtenerOpcionesParaSlot(slotType) {
+      if (slotType === "pierna") {
+        return CATALOGO_EJERCICIOS.Pierna || [];
+      }
+      const g1 = (document.getElementById("torso-grupo1")?.value || "").trim();
+      const g2 = (document.getElementById("torso-grupo2")?.value || "").trim();
+
+      if (slotType === "g1") {
+        return g1 ? (CATALOGO_EJERCICIOS[g1] || []) : [
+          ...CATALOGO_EJERCICIOS.Pecho,
+          ...CATALOGO_EJERCICIOS.Espalda
+        ];
+      }
+      if (slotType === "g2") {
+        return g2 ? (CATALOGO_EJERCICIOS[g2] || []) : [
+          ...CATALOGO_EJERCICIOS.Tríceps
+        ];
+      }
+      return [];
+    }
+
+    function refrescarDesplegablesEjercicios() {
+      for (const ej of EJERCICIOS_MAP) {
+        const sel = document.querySelector(`select[data-select="${ej.prefix}-selector"]`);
+        const inp = document.querySelector(`input[data-field="${ej.prefix}-nombre"]`);
+        if (!sel || !inp) continue;
+
+        const opciones = obtenerOpcionesParaSlot(ej.slotType);
+        const valorActual = inp.value.trim();
+
+        let html = `<option value="">Elegir ejercicio...</option>`;
+        for (const op of opciones) {
+          html += `<option value="${escapeHtmlAttr(op)}">${escapeHtml(op)}</option>`;
+        }
+        html += `<option value="__CUSTOM__">Otro / Escribir manual...</option>`;
+        sel.innerHTML = html;
+
+        if (!valorActual) {
+          sel.value = "";
+          inp.style.display = "none";
+        } else if (opciones.includes(valorActual)) {
+          sel.value = valorActual;
+          inp.style.display = "none";
+        } else {
+          sel.value = "__CUSTOM__";
+          inp.style.display = "block";
+        }
+      }
+    }
+
+    function manejarCambioSelectorEjercicio(prefix) {
+      const sel = document.querySelector(`select[data-select="${prefix}-selector"]`);
+      const inp = document.querySelector(`input[data-field="${prefix}-nombre"]`);
+      if (!sel || !inp) return;
+
+      if (sel.value === "__CUSTOM__") {
+        inp.style.display = "block";
+        if (obtenerTodasLasOpciones().includes(inp.value.trim())) {
+          inp.value = "";
+        }
+        inp.focus();
+      } else {
+        inp.style.display = "none";
+        inp.value = sel.value;
+      }
+      guardarBorrador();
+    }
+
+    function obtenerTodasLasOpciones() {
+      return Object.values(CATALOGO_EJERCICIOS).flat();
+    }
 
     function actualizarTitulosGruposTorso() {
       const g1 = (document.getElementById("torso-grupo1")?.value || "").trim();
@@ -725,6 +826,8 @@
       document.getElementById("titulo-bloque2-sec").textContent = g2
         ? `${g2} (3 Series)`
         : "Bloque 2 · Segundo Grupo Muscular (3 Series)";
+
+      refrescarDesplegablesEjercicios();
     }
 
     function abrirModalBilbo() {
@@ -764,7 +867,10 @@
         <div class="exercise-row">
           <div class="exercise-header">
             <span class="num-pill">${index}</span>
-            <input type="text" placeholder="${placeholderName}" data-field="${idPrefix}-nombre" />
+            <div class="exercise-picker">
+              <select aria-label="${placeholderName}" data-select="${idPrefix}-selector" onchange="manejarCambioSelectorEjercicio('${idPrefix}')"></select>
+              <input type="text" placeholder="Escribe el nombre del ejercicio nuevo..." data-field="${idPrefix}-nombre" style="display:none;" />
+            </div>
           </div>
           <div class="sets-grid">${setsHtml}</div>
           <input type="text" placeholder="Notas / RIR / sensación..." data-field="${idPrefix}-nota" />
@@ -778,11 +884,11 @@
       document.getElementById("pierna-fecha").value = hoy;
 
       document.getElementById("torso-bilbo-container").innerHTML =
-        crearFilaEjercicio("torso-bilbo", 1, 4, "Ejercicio Principal Bilbo (1 Bilbo + 3 extra)");
+        crearFilaEjercicio("torso-bilbo", 1, 4, "Ejercicio Principal Bilbo");
 
       let compHtml = "";
       for (let i = 1; i <= 2; i++) {
-        compHtml += crearFilaEjercicio(`torso-comp-${i}`, i, 3, `Complementario ${i} (mismo grupo)`);
+        compHtml += crearFilaEjercicio(`torso-comp-${i}`, i, 3, `Complementario ${i}`);
       }
       document.getElementById("torso-comp-container").innerHTML = compHtml;
 
@@ -794,7 +900,7 @@
 
       let piernaHtml = "";
       for (let i = 1; i <= 9; i++) {
-        piernaHtml += crearFilaEjercicio(`pierna-ej-${i}`, i, 4, `Ejercicio pierna / máquina ${i}`);
+        piernaHtml += crearFilaEjercicio(`pierna-ej-${i}`, i, 4, `Ejercicio pierna ${i}`);
       }
       document.getElementById("pierna-ejercicios-container").innerHTML = piernaHtml;
 
@@ -802,7 +908,7 @@
       document.getElementById("torso-grupo2").addEventListener("change", actualizarTitulosGruposTorso);
 
       document.querySelectorAll("input, select, textarea").forEach((el) => {
-        if (el.id === "textoRespaldoInput" || el.id === "importFile") return;
+        if (el.id === "textoRespaldoInput" || el.id === "importFile" || el.dataset.select) return;
         el.addEventListener("input", guardarBorrador);
         el.addEventListener("change", guardarBorrador);
       });
@@ -814,6 +920,7 @@
       const panel = document.getElementById(tipo);
       const campos = {};
       panel.querySelectorAll("[data-field], input, select, textarea").forEach((el) => {
+        if (el.dataset.select) return;
         const key = el.dataset.field || el.id;
         if (!key) return;
         campos[key] = el.type === "checkbox" ? el.checked : el.value;
@@ -825,6 +932,7 @@
       if (!datos) return;
       const panel = document.getElementById(tipo);
       panel.querySelectorAll("[data-field], input, select, textarea").forEach((el) => {
+        if (el.dataset.select) return;
         const key = el.dataset.field || el.id;
         if (!key || !(key in datos)) return;
         if (el.type === "checkbox") {
@@ -835,6 +943,8 @@
       });
       if (tipo === "torso") {
         actualizarTitulosGruposTorso();
+      } else {
+        refrescarDesplegablesEjercicios();
       }
     }
 
@@ -902,12 +1012,15 @@
       const hoy = new Date().toISOString().split("T")[0];
       const panel = document.getElementById(tipo);
       panel.querySelectorAll("input, select, textarea").forEach((el) => {
+        if (el.dataset.select) return;
         if (el.type === "checkbox") el.checked = false;
         else if (el.type === "date") el.value = hoy;
         else el.value = "";
       });
       if (tipo === "torso") {
         actualizarTitulosGruposTorso();
+      } else {
+        refrescarDesplegablesEjercicios();
       }
       guardarBorrador();
     }
@@ -918,6 +1031,10 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function escapeHtmlAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
     }
 
     function formatearSesionLegible(item) {
